@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Musa_FlowMaster_MCP: channel sizing bridge for Claude | Musa Ibrahim</title>
+<meta name="description" content="Give Claude a design discharge and your criteria, and get a channel section that passes, with alternatives and the reason every other width failed.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap">
+<span class="tag">MCP bridge for Claude Desktop</span>
+<h1>Musa_FlowMaster_MCP: channel sizing bridge for Claude</h1><p>Give Claude a design discharge and your criteria, and get a channel section that passes, with alternatives and the reason every other width failed.</p>
+<a class="btn" href="#download">Get the files</a>
+</div></header>
+
+<section><div class="wrap">
+<h2>What it does</h2><p class="sub">It does FlowMaster-style Manning calculations headless, so FlowMaster itself does not need to be open or installed. One channel or hundreds from a CSV.</p>
+<div class="grid"><div class="card"><h3>Normal depth &amp; capacity</h3><p>Manning uniform flow for rectangular, trapezoidal and triangular sections: depth, velocity, Froude, regime, critical depth, specific energy.</p></div><div class="card"><h3>Criteria-based sizing</h3><p>Searches standard bottom widths, adds freeboard, rounds the depth up to your standard step and checks every criterion.</p></div><div class="card"><h3>Batch from CSV</h3><p>Size many channels in one go; each row gets the selected section, or the reason it failed.</p></div><div class="card"><h3>Your criteria, your rules</h3><p>Velocity limits, unstable Froude band, supercritical allowed or not, freeboard, width steps, maximum depth, smallest area or smallest lining.</p></div></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>How it works</h2><p class="sub">Claude talks to a small Python server on your own PC. Your models and files never leave your machine.</p>
+<div class="flow"><span>You ask Claude</span> <i>&rarr;</i> <span>Claude Desktop</span> <i>&rarr;</i> <span>Musa_FlowMaster_MCP on your PC</span> <i>&rarr;</i> <span>Manning sizing against your criteria</span> <i>&rarr;</i> <span>Section + alternatives back in the chat</span></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Tools</h2><p class="sub">What Claude can call once the bridge is installed.</p>
+<table><tr><th style="width:32%">Tool</th><th>What it does</th></tr><tr><td><code>fm_solve_channel</code></td><td>Manning normal depth for a discharge, or capacity for a depth</td></tr><tr><td><code>fm_size_channel</code></td><td>Size one channel for a design discharge against the criteria; returns the selected section, alternatives and rejected widths by reason</td></tr><tr><td><code>fm_size_batch</code></td><td>Size many channels from a CSV (id, Q, slope, n, z) into a results CSV</td></tr><tr><td><code>fm_default_criteria</code></td><td>Show the criteria set and what each key means</td></tr></table>
+</div></section>
+
+<section><div class="wrap">
+<h2>Setup</h2><p class="sub">About 5 minutes on Windows.</p>
+<p><b>You need:</b> Windows, Python 3.10 or newer, and Claude Desktop. FlowMaster is not required.</p>
+<ol class="steps"><li><b>Unzip to a fixed folder</b> for example <code>C:\mcp\Musa_FlowMaster_MCP</code>.</li><li><b>Double-click install.bat</b> It creates a private Python environment, installs <code>mcp</code>, lists the 4 tools and adds <b>flowmaster-bridge</b> to your Claude Desktop config (a backup is saved first).</li><li><b>Restart Claude Desktop</b> Quit it from the tray and open it again.</li><li><b>Try the example</b> <code>examples\channels_example.csv</code> holds four channels to size.</li></ol>
+<p class="note">Then just ask Claude, for example:</p><pre>Size the channels in C:\mcp\Musa_FlowMaster_MCP\examples\channels_example.csv
+with n = 0.013, side slopes 2:1, freeboard 0.3 to 0.5 m and max velocity 5.5 m/s.</pre>
+</div></section>
+
+<section><div class="wrap">
+<h2>Good to know</h2>
+<ul><li><b>Checked:</b> the depth returned reproduces the input discharge through Manning's equation (Q = 12.5 m³/s, b = 5 m, z = 2, n = 0.013, S = 0.004 gives y = 0.64 m; recomputed Q = 12.501 m³/s).</li><li><b>Set your own criteria:</b> the defaults are placeholders. Tell Claude your project or authority criteria in plain words.</li><li><b>Uniform flow only:</b> transitions, bends, hydraulic jumps and backwater need your own analysis or a hydraulic model.</li><li><b>SI units</b> (m, m³/s, m/s).</li></ul>
+</div></section>
+
+<section id="download" class="gate"><div class="wrap">
+<h2>Download</h2><p class="sub">Enter your name and email. You'll get a 6-digit code by email to unlock the download.</p>
+<div class="box">
+ <div id="step1">
+  <label for="nm">Full name</label><input id="nm" type="text" autocomplete="name">
+  <label for="em">Email</label><input id="em" type="email" autocomplete="email">
+  <label for="co">Company / role <span style="font-weight:400;color:var(--muted)">(optional)</span></label><input id="co" type="text">
+  <label class="chk"><input id="agree" type="checkbox"> I agree that Musa Ibrahim may keep my name and email to send me this download and updates about it.</label>
+  <p><button class="btn primary" id="send">Email me the code</button></p>
+ </div>
+ <div id="step2" class="hide">
+  <p>We sent a code to <b id="sentTo"></b>. It is valid for 10 minutes. Check your spam folder if you don't see it.</p>
+  <label for="otp">6-digit code</label><input id="otp" class="otp" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+  <p><button class="btn primary" id="verify">Verify and download</button>
+     <button class="btn" id="back" style="border:1px solid var(--line)">Change email</button></p>
+ </div>
+ <div id="step3" class="hide"><p class="msg ok">Verified. Your download has started. If not, <a href="#" id="again">click here</a>.</p>
+  <p class="note">Next: unzip to a fixed folder and run <code>install.bat</code>.</p></div>
+ <div id="msg" class="msg"></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">Built by <a href="https://www.linkedin.com/in/musa-ibrahim-0128421b6/" target="_blank" rel="noopener">Musa Ibrahim</a>, hydrology &amp; hydraulic modelling engineer. I set the engineering logic and test it on real models; Claude writes the Python underneath. Provided as-is; always check results with engineering judgement.</div></footer>
+
+<script>const PRODUCT = "flowmaster";</script>
+<script src="gate.js"></script>
+</body></html>

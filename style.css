@@ -1,0 +1,23 @@
+:root{--ink:#14212b;--muted:#5b6b78;--line:#dfe6ec;--bg:#f6f8fa;--brand:#0b5d7a;--brand2:#0e7c86;--ok:#1d7a3e;--err:#b3261e}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+a{color:var(--brand)}.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+header{background:linear-gradient(135deg,#0a3d52,#0e7c86);color:#fff;padding:56px 0 46px}
+header .tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:20px}
+header h1{font-size:38px;margin:14px 0 8px;line-height:1.15}header p{font-size:18px;max-width:720px;opacity:.92;margin:0 0 22px}
+.btn{display:inline-block;background:#fff;color:var(--brand);font-weight:600;padding:11px 22px;border-radius:8px;text-decoration:none;border:0;cursor:pointer;font-size:15px}
+.btn.primary{background:var(--brand);color:#fff}.btn:disabled{opacity:.55;cursor:default}
+section{padding:44px 0;border-bottom:1px solid var(--line)}section h2{font-size:24px;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px;background:#fff}.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:14.5px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--bg);font-weight:600}
+td code,li code,p code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:13px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}ol.steps li{counter-increment:s;position:relative;padding:0 0 18px 46px}
+ol.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600}
+ol.steps b{display:block}pre{background:#0f1c24;color:#d7e4ea;padding:14px;border-radius:8px;overflow:auto;font-size:13px}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.flow span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14px}.flow i{color:var(--muted);font-style:normal}
+.gate{background:var(--bg)}.box{max-width:520px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}input[type=text],input[type=email]{width:100%;padding:10px 12px;border:1px solid #c9d3db;border-radius:7px;font-size:15px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:13.5px;color:var(--muted);margin-top:14px}
+.msg{margin-top:12px;font-size:14px;min-height:20px}.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+.otp{letter-spacing:8px;font-size:22px;text-align:center}.hide{display:none}
+.note{font-size:13.5px;color:var(--muted)}footer{padding:28px 0;color:var(--muted);font-size:13.5px}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Musa_RAS_MCP: HEC-RAS bridge for Claude | Musa Ibrahim</title>
+<meta name="description" content="Let Claude set up scenarios, run HEC-RAS 6.x plans headless and compare flood results, straight from a chat.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap">
+<span class="tag">MCP bridge for Claude Desktop</span>
+<h1>Musa_RAS_MCP: HEC-RAS bridge for Claude</h1><p>Let Claude set up scenarios, run HEC-RAS 6.x plans headless and compare flood results, straight from a chat.</p>
+<a class="btn" href="#download">Get the files</a>
+</div></header>
+
+<section><div class="wrap">
+<h2>What it does</h2><p class="sub">It works on the HEC-RAS project files themselves (.prj, .p##, .u##, geometry and results HDF). No GUI clicking, no COM controller.</p>
+<div class="grid"><div class="card"><h3>Scenario setup</h3><p>Clone plans and flow files, change simulation windows, intervals and cores: existing vs proposed, 1:10 vs 1:25, +20% climate factor.</p></div><div class="card"><h3>Design storms</h3><p>Write SCS Type I/II, uniform or custom hyetographs into the unsteady flow file, or replace any flow, stage or rain table.</p></div><div class="card"><h3>Headless runs</h3><p>Run plans in the background with Ras.exe, track status, then check continuity, stability and compute messages.</p></div><div class="card"><h3>Compare flood scenarios</h3><p>Max-depth difference between plans: cells deeper or shallower, newly wet or dry, change in flooded area.</p></div><div class="card"><h3>2D results</h3><p>Max depth, WSE, velocity, wet area, depth bins, values and time series at any XY point, plus 1D cross-section results.</p></div><div class="card"><h3>Export for figures</h3><p>Polygon shapefile (with the model projection) or CSV of max depth, WSE, ground, velocity, time of peak and depth difference.</p></div></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>How it works</h2><p class="sub">Claude talks to a small Python server on your own PC. Your models and files never leave your machine.</p>
+<div class="flow"><span>You ask Claude</span> <i>&rarr;</i> <span>Claude Desktop</span> <i>&rarr;</i> <span>Musa_RAS_MCP on your PC</span> <i>&rarr;</i> <span>HEC-RAS project files + Ras.exe</span> <i>&rarr;</i> <span>Results back in the chat</span></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Tools</h2><p class="sub">What Claude can call once the bridge is installed.</p>
+<table><tr><th style="width:32%">Tool</th><th>What it does</th></tr><tr><td><code>hecras_find_installations</code></td><td>Installed HEC-RAS versions and their Ras.exe paths</td></tr><tr><td><code>hecras_project_info</code></td><td>Plans, 2D areas, boundary lines, flow files, terrains, projection</td></tr><tr><td><code>hecras_read_file</code></td><td>Any project text file, with line numbers and an optional grep</td></tr><tr><td><code>hecras_plan_get / hecras_plan_set</code></td><td>Read and change simulation window, intervals, geometry/flow links, cores</td></tr><tr><td><code>hecras_plan_clone / hecras_flow_clone / hecras_set_current_plan</code></td><td>Scenario setup</td></tr><tr><td><code>hecras_unsteady_boundaries</code></td><td>Every boundary with location, type, interval, peak and sum</td></tr><tr><td><code>hecras_unsteady_set_hydrograph</code></td><td>Replace a flow, stage or precipitation table; can create an area-wide rain boundary</td></tr><tr><td><code>hecras_design_storm</code></td><td>SCS Type II/I, uniform or custom hyetograph with a depth-led climate factor</td></tr><tr><td><code>hecras_compute_plan / _status / _cancel</code></td><td>Background headless run and its status</td></tr><tr><td><code>hecras_run_summary</code></td><td>Solution status, volume accounting, compute messages, stability flags</td></tr><tr><td><code>hecras_results_2d_summary</code></td><td>Max depth, WSE, velocity, wet area, depth bins, deepest cell and time</td></tr><tr><td><code>hecras_results_at_points / hecras_results_timeseries</code></td><td>Values and time series at XY points or cells</td></tr><tr><td><code>hecras_compare_plans</code></td><td>Max-depth difference between two plans</td></tr><tr><td><code>hecras_export_2d</code></td><td>Shapefile or CSV of 2D results</td></tr><tr><td><code>hecras_results_1d</code></td><td>WSE per cross section (unsteady max or steady profiles)</td></tr><tr><td><code>hecras_hdf_browse / hecras_run_python</code></td><td>HDF tree, and a Python escape hatch with the bridge modules loaded</td></tr></table>
+</div></section>
+
+<section><div class="wrap">
+<h2>Setup</h2><p class="sub">About 5 minutes on Windows.</p>
+<p><b>You need:</b> Windows, HEC-RAS 6.x, Python 3.10 or newer, and Claude Desktop.</p>
+<ol class="steps"><li><b>Unzip to a fixed folder</b> for example <code>C:\mcp\Musa_RAS_MCP</code>.</li><li><b>Double-click install.bat</b> It creates a private Python environment, installs the dependencies, lists the 23 tools and shows the HEC-RAS versions it found.</li><li><b>Register it in Claude Desktop</b> Copy the block from <code>claude_desktop_config.example.json</code> into your Claude Desktop config, with your folder path. <code>HECRAS_EXE</code> is optional.</li><li><b>Restart Claude Desktop</b> Quit it from the tray and open it again. The hecras-bridge tools appear in the tools menu.</li></ol>
+<p class="note">Then just ask Claude, for example:</p><pre>Open the project in C:\Models\MyRiver, clone the existing plan as &quot;Proposed&quot;,
+run both, and tell me where max depth changes by more than 0.10 m.</pre>
+</div></section>
+
+<section><div class="wrap">
+<h2>Good to know</h2>
+<ul><li><b>Backups:</b> every edit first copies the file to a timestamped backup folder, then writes atomically. Edits can be previewed with <code>dry_run</code>.</li><li><b>Read-only mode:</b> set <code>HECRAS_BRIDGE_READONLY=1</code> to block all writes and runs when reviewing someone else's model.</li><li><b>Close the project in the HEC-RAS GUI before computing.</b> One run per project folder at a time; copy the folder to run in parallel.</li><li><b>Version 0.1:</b> tested on the HEC-RAS 6.6 example projects. Please send feedback if something doesn't work on your model.</li></ul>
+</div></section>
+
+<section id="download" class="gate"><div class="wrap">
+<h2>Download</h2><p class="sub">Enter your name and email. You'll get a 6-digit code by email to unlock the download.</p>
+<div class="box">
+ <div id="step1">
+  <label for="nm">Full name</label><input id="nm" type="text" autocomplete="name">
+  <label for="em">Email</label><input id="em" type="email" autocomplete="email">
+  <label for="co">Company / role <span style="font-weight:400;color:var(--muted)">(optional)</span></label><input id="co" type="text">
+  <label class="chk"><input id="agree" type="checkbox"> I agree that Musa Ibrahim may keep my name and email to send me this download and updates about it.</label>
+  <p><button class="btn primary" id="send">Email me the code</button></p>
+ </div>
+ <div id="step2" class="hide">
+  <p>We sent a code to <b id="sentTo"></b>. It is valid for 10 minutes. Check your spam folder if you don't see it.</p>
+  <label for="otp">6-digit code</label><input id="otp" class="otp" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+  <p><button class="btn primary" id="verify">Verify and download</button>
+     <button class="btn" id="back" style="border:1px solid var(--line)">Change email</button></p>
+ </div>
+ <div id="step3" class="hide"><p class="msg ok">Verified. Your download has started. If not, <a href="#" id="again">click here</a>.</p>
+  <p class="note">Next: unzip to a fixed folder and run <code>install.bat</code>.</p></div>
+ <div id="msg" class="msg"></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">Built by <a href="https://www.linkedin.com/in/musa-ibrahim-0128421b6/" target="_blank" rel="noopener">Musa Ibrahim</a>, hydrology &amp; hydraulic modelling engineer. I set the engineering logic and test it on real models; Claude writes the Python underneath. Provided as-is; always check results with engineering judgement.</div></footer>
+
+<script>const PRODUCT = "ras";</script>
+<script src="gate.js"></script>
+</body></html>
